@@ -2,24 +2,25 @@
 <html lang="zh-CN" data-theme="leaf">
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
- <meta name="theme-color" content="#f4f7f2"><meta name="description" content="栖页，一间与朋友分享故事的小书房。阅读《剑骨》与《无限流》，自由选择字号、配色与阅读方式。">
- <title>栖页 · 把时间留给故事</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
- <script src="books.js?v=20261130-2" defer></script><script src="app.js" defer></script>
+ <meta name="theme-color" content="#f4f7f2"><meta name="description" content="《剑骨》《无限流》在线阅读。">
+ <title>栖页 · 书架</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+ <script src="books.js?v=20261130-4" defer></script><script src="app.js?v=20261130-4" defer></script>
 </head>
 <body>
  <a class="skip" href="#main">跳到正文</a>
- <header class="topbar"><a class="brand" href="#" aria-label="栖页，返回书架"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7c4-1 8 0 11 3 3-3 7-4 11-3v19c-4-1-8 0-11 3-3-3-7-4-11-3Z"/><path d="M16 10v19M9 13l3 1M9 18l3 1M21 13l3-1M21 18l3-1"/></svg><span>栖页</span></a><span class="brand-note">故事在这里，等你翻开。</span><nav aria-label="主要导航"><a href="#" id="shelfLink">书架</a><button id="marksOpen">书签</button><button id="settingsOpen" class="quiet">阅读设置 <span aria-hidden="true">Aa</span></button></nav></header>
+ <header class="topbar"><a class="brand" href="#" aria-label="栖页，返回书架"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7c4-1 8 0 11 3 3-3 7-4 11-3v19c-4-1-8 0-11 3-3-3-7-4-11-3Z"/><path d="M16 10v19M9 13l3 1M9 18l3 1M21 13l3-1M21 18l3-1"/></svg><span>栖页</span></a><nav aria-label="主要导航"><a href="#" id="shelfLink">书架</a><button id="marksOpen">书签</button><button id="settingsOpen" class="quiet">阅读设置 <span aria-hidden="true">Aa</span></button></nav></header>
  <main id="main" tabindex="-1"></main>
- <footer class="site-footer"><span>栖页 · 一间与你分享的小书房</span><span>进度与偏好仅保存在当前浏览器</span></footer>
- <dialog id="settings"><form method="dialog" class="dialog-head"><h2>让阅读更舒服</h2><button class="icon" aria-label="关闭阅读设置">×</button></form><div class="dialog-content">
+
+ <dialog id="settings"><form method="dialog" class="dialog-head"><h2>阅读设置</h2><button class="icon" aria-label="关闭阅读设置">×</button></form><div class="dialog-content">
  <div class="setting"><label for="fontSize">字体大小</label><div class="setting-value"><button id="smaller" aria-label="减小字号">A−</button><output id="sizeValue" for="fontSize">20 px</output><button id="larger" aria-label="增大字号">A＋</button></div><input id="fontSize" type="range" min="16" max="32" step="1" value="20"></div>
  <fieldset><legend>页面配色</legend><div id="themes" class="themes"></div></fieldset>
  <fieldset><legend>正文字体</legend><div class="segments" id="fonts"><button type="button" data-font="serif">宋体 · 书页感</button><button type="button" data-font="sans">黑体 · 更清晰</button></div></fieldset>
  <div class="setting"><label for="lineHeight">行距</label><output id="lineValue" for="lineHeight"></output><input id="lineHeight" type="range" min="1.6" max="2.4" step="0.1" value="2"></div>
  <div class="setting"><label for="pageWidth">阅读宽度</label><output id="widthValue" for="pageWidth"></output><input id="pageWidth" type="range" min="560" max="880" step="40" value="720"></div>
- <div class="preview"><p>阅读预览</p><div id="typePreview">风过山间，翻动书页。<br>在自己的节奏里，读一个好故事。</div></div><button id="resetSettings" class="text-button">恢复默认设置</button></div></dialog>
+ <div class="preview"><p>阅读预览</p><div id="typePreview">风过山间，翻动书页。</div></div><button id="resetSettings" class="text-button">恢复默认设置</button></div></dialog>
  <dialog id="catalog"><div class="dialog-head"><h2 id="catalogTitle">章节目录</h2><button class="icon" id="catalogClose" aria-label="关闭章节目录">×</button></div><div class="dialog-content"><label class="search"><span>查找章节</span><input id="chapterSearch" type="search" placeholder="输入章节名或编号" autocomplete="off"></label><div id="chapterList"></div></div></dialog>
  <dialog id="bookmarks"><form method="dialog" class="dialog-head"><h2>我的书签</h2><button class="icon" aria-label="关闭书签">×</button></form><div id="bookmarkList" class="dialog-content"></div></dialog>
- <dialog id="shareDialog"><form method="dialog" class="dialog-head"><h2>分享这段故事</h2><button class="icon" aria-label="关闭分享">×</button></form><div class="dialog-content"><p>复制下方链接，朋友可直接打开当前章节。</p><label class="search"><span>分享链接</span><input id="shareUrl" readonly></label><button class="primary" id="copyShare">复制链接</button></div></dialog>
+ <dialog id="shareDialog"><form method="dialog" class="dialog-head"><h2>分享这段故事</h2><button class="icon" aria-label="关闭分享">×</button></form><div class="dialog-content"><label class="search"><span>分享链接</span><input id="shareUrl" readonly></label><button class="primary" id="copyShare">复制链接</button></div></dialog>
+ <dialog id="readerWelcome" aria-labelledby="welcomeTitle"><div class="dialog-content"><h2 id="welcomeTitle">你是孙沐辰吗？</h2><div id="welcomeActions" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px"><button data-welcome="no" autofocus>不是</button><button data-welcome="yes" class="primary">是</button></div></div></dialog>
  <div id="toast" role="status" aria-live="polite"></div>
 </body></html>
